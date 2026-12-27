@@ -1,0 +1,102 @@
+# TruckCast daily pipeline
+# Every evening: add the day's synthetic data, load it bronze -> silver -> gold
+# in Supabase, then retrain the model and save tomorrow's parking plan.
+#
+# Needs one repo secret: DATABASE_URL (Supabase Session pooler string).
+# Raw files are made fresh on the runner and land in bronze; nothing is
+# committed back to the repo, so the workflow only needs read access.
+
+name: Daily pipeline
+
+on:
+  schedule:
+    # 03:30 UTC = 7:30 PM Pacific in winter (PST), 8:30 PM in summer (PDT).
+    # GitHub can start scheduled runs late, so this leaves hours before midnight.
+    - cron: "30 3 * * *"
+  workflow_dispatch: # the "Run workflow" button for manual runs
+
+permissions:
+  contents: read
+
+concurrency: # never let two runs write to the database at the same time
+  group: daily-pipeline
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      TZ: America/Los_Angeles # every date in the pipeline is a Los Angeles day
+      MAX_CATCH_UP_DAYS: 14
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Check the DATABASE_URL secret
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::The DATABASE_URL secret is missing. Add it in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Add and load new days (bronze -> silver -> gold)
+        run: |
+          TODAY=$(date +%F)
+          echo "RUN_DAY=$TODAY" >> "$GITHUB_ENV"
+
+          # Last day already loaded, from the loader's own run log
+          LAST=$(python - <<'PY'
+          import sys
+          sys.path.insert(0, "pipeline")
+          import psycopg, load
+          try:
+              with psycopg.connect(load.database_url(load.PROJECT / ".env"), connect_timeout=20) as conn:
+                  last = conn.execute("SELECT max(date_to) FROM bronze.load_runs").fetchone()[0]
+              print(last or "")
+          except psycopg.errors.UndefinedTable:
+              print("")  # brand-new database: nothing loaded yet
+          PY
+          )
+
+          # Start the day after the last loaded day, so a missed night is caught up.
+          # Always (re)load today: load.py replaces a day instead of adding a second copy.
+          if [ -z "$LAST" ] || [[ ! "$LAST" < "$TODAY" ]]; then
+            START=$TODAY
+          else
+            START=$(date -d "$LAST + 1 day" +%F)
+          fi
+          OLDEST=$(date -d "$TODAY - $((MAX_CATCH_UP_DAYS - 1)) days" +%F)
+          if [[ "$START" < "$OLDEST" ]]; then
+            echo "::warning::Last loaded day is $LAST; catching up only from $OLDEST. Load older days by hand."
+            START=$OLDEST
+          fi
+
+          echo "Last loaded day: ${LAST:-none}. Loading $START through $TODAY."
+          d=$START
+          while [[ ! "$d" > "$TODAY" ]]; do
+            python pipeline/load.py --date "$d" --generate
+            d=$(date -d "$d + 1 day" +%F)
+          done
+
+      - name: Retrain and save tomorrow's plan
+        run: |
+          PLAN_DAY=$(date -d "$RUN_DAY + 1 day" +%F)
+          python pipeline/predict.py --date "$PLAN_DAY" | tee plan.txt
+          {
+            echo "## Parking plan for $PLAN_DAY"
+            echo '```'
+            cat plan.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
