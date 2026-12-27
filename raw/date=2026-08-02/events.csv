@@ -1,0 +1,4 @@
+event_id,date,location_id,event_type,event_name,expected_attendance
+E2026080201,2026-08-02,L08,concert,Amphitheater concert,17654
+E2026080202,2026-08-02,L14,farmers_market,Sunday farmers market,4375
+E2026080203,2026-08-02,L07,farmers_market,Sunday farmers market,5602

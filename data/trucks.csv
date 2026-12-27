@@ -1,0 +1,21 @@
+truck_id,truck_name,cuisine,avg_ticket_usd,daily_capacity_orders,launch_date,weekly_day_off
+T01,Taco Loco,tacos,14.0,380,2021-05-01,Mon
+T02,El Gordo Tacos,tacos,13.0,380,2019-08-15,Tue
+T03,La Reina Birria,tacos,15.5,360,2022-02-01,Mon
+T04,Paleta Paradise,ice_cream,7.5,460,2020-04-01,Tue
+T05,Scoops on Wheels,ice_cream,8.5,400,2021-06-01,Mon
+T06,Shaved Ice Shack,ice_cream,7.0,420,2022-05-15,Wed
+T07,Smoke Signal BBQ,bbq,19.0,320,2018-03-01,Mon
+T08,Brisket Bros,bbq,20.5,300,2021-09-01,Tue
+T09,Burger Barn,burgers,16.0,360,2020-01-15,Mon
+T10,The Grilled Cheese Lab,sandwiches,12.5,340,2019-11-01,Tue
+T11,Bean There Coffee,coffee,6.5,520,2020-09-01,Sun
+T12,Daily Grind Cart,coffee,6.0,520,2022-03-01,Sun
+T13,Seoul Street,korean,15.0,360,2019-06-01,Mon
+T14,K-Town Bulgogi,korean,14.5,360,2021-01-10,Tue
+T15,Green Machine,vegan,14.0,380,2022-07-01,Mon
+T16,Ramen Roll,ramen,16.0,360,2021-10-01,Tue
+T17,Lobster Dock,seafood,24.0,260,2020-06-01,Mon
+T18,Pizza Pronto,pizza,13.0,380,2019-02-01,Tue
+T19,Olive & Pita,mediterranean,14.0,340,2024-06-01,Mon
+T20,Bombay Bites,indian,15.0,340,2025-03-01,Tue

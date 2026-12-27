@@ -1,0 +1,3 @@
+event_id,date,location_id,event_type,event_name,expected_attendance
+E2026013001,2026-01-30,L09,sports_game,Arena basketball/hockey game,18727
+E2026013002,2026-01-30,L13,festival,Park festival,9371

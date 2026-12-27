@@ -1,0 +1,19 @@
+location_id,location_name,neighborhood,zone,latitude,longitude,foot_traffic_index,daily_permit_fee_usd
+L01,Bunker Hill Plaza,Downtown,office,34.0522,-118.25,1.25,85
+L02,Avenue of the Stars,Century City,office,34.0577,-118.417,1.1,90
+L03,Santa Monica Pier Lot,Santa Monica,beach,34.0094,-118.4973,1.3,110
+L04,Venice Boardwalk,Venice,beach,33.985,-118.4695,1.2,95
+L05,Westwood Village,Westwood (UCLA),university,34.0631,-118.4468,1.05,70
+L06,Exposition Park,University Park (USC),university,34.0141,-118.2879,1.0,70
+L07,Hollywood & Highland,Hollywood,nightlife,34.1016,-118.3387,1.15,100
+L08,Hollywood Bowl Lot,Hollywood Hills,venue,34.1122,-118.3391,0.55,120
+L09,LA Live Plaza,South Park,venue,34.043,-118.2673,0.9,125
+L10,Sunset & Elysian Park,Echo Park,venue,34.0739,-118.24,0.6,115
+L11,Sunset Junction,Silver Lake,nightlife,34.091,-118.279,0.95,75
+L12,Arts District Corner,Arts District,nightlife,34.04,-118.233,0.95,80
+L13,Grand Park,Civic Center,park,34.056,-118.246,0.85,60
+L14,Larchmont Blvd,Larchmont Village,neighborhood,34.077,-118.323,0.75,55
+L15,Media District,Burbank,office,34.156,-118.329,0.95,65
+L16,Griffith Observatory Rd,Los Feliz,park,34.1184,-118.3004,0.8,60
+L17,Wilshire & Western,Koreatown,nightlife,34.0618,-118.3089,1.05,80
+L18,Culver Steps,Culver City,office,34.023,-118.396,0.95,70

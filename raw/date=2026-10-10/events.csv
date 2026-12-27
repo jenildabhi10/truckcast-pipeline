@@ -1,0 +1,3 @@
+event_id,date,location_id,event_type,event_name,expected_attendance
+E2026101001,2026-10-10,L09,concert,Arena concert,18214
+E2026101002,2026-10-10,L08,concert,Amphitheater concert,18640

@@ -1,0 +1,6 @@
+event_id,date,location_id,event_type,event_name,expected_attendance
+E2026101801,2026-10-18,L09,sports_game,Arena basketball/hockey game,18436
+E2026101802,2026-10-18,L08,concert,Amphitheater concert,15614
+E2026101803,2026-10-18,L14,farmers_market,Sunday farmers market,4356
+E2026101804,2026-10-18,L07,farmers_market,Sunday farmers market,5925
+E2026101805,2026-10-18,L13,festival,Park festival,16506

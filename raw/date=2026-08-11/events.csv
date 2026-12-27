@@ -1,0 +1,5 @@
+event_id,date,location_id,event_type,event_name,expected_attendance
+E2026081101,2026-08-11,L10,sports_game,Baseball home game,46846
+E2026081102,2026-08-11,L09,concert,Arena concert,15428
+E2026081103,2026-08-11,L08,concert,Amphitheater concert,16817
+E2026081104,2026-08-11,L13,festival,Park festival,15857

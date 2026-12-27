@@ -1,0 +1,4 @@
+event_id,date,location_id,event_type,event_name,expected_attendance
+E2026081201,2026-08-12,L10,sports_game,Baseball home game,43020
+E2026081202,2026-08-12,L08,concert,Amphitheater concert,14859
+E2026081203,2026-08-12,L03,farmers_market,Wednesday farmers market,6168

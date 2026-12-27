@@ -1,0 +1,5 @@
+event_id,date,location_id,event_type,event_name,expected_attendance
+E2026061401,2026-06-14,L08,concert,Amphitheater concert,16312
+E2026061402,2026-06-14,L14,farmers_market,Sunday farmers market,4746
+E2026061403,2026-06-14,L07,farmers_market,Sunday farmers market,6547
+E2026061404,2026-06-14,L13,festival,Park festival,12601

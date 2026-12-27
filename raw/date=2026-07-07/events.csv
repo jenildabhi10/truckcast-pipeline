@@ -1,0 +1,3 @@
+event_id,date,location_id,event_type,event_name,expected_attendance
+E2026070701,2026-07-07,L08,concert,Amphitheater concert,16610
+E2026070702,2026-07-07,L13,festival,Park festival,9581

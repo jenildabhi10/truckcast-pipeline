@@ -1,0 +1,3 @@
+event_id,date,location_id,event_type,event_name,expected_attendance
+E2026070901,2026-07-09,L10,sports_game,Baseball home game,38138
+E2026070902,2026-07-09,L12,festival,Monthly art walk,8048

@@ -1,0 +1,3 @@
+event_id,date,location_id,event_type,event_name,expected_attendance
+E2026052701,2026-05-27,L10,sports_game,Baseball home game,43571
+E2026052702,2026-05-27,L03,farmers_market,Wednesday farmers market,5472

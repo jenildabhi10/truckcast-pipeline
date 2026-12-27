@@ -1,0 +1,3 @@
+event_id,date,location_id,event_type,event_name,expected_attendance
+E2026032901,2026-03-29,L14,farmers_market,Sunday farmers market,4631
+E2026032902,2026-03-29,L07,farmers_market,Sunday farmers market,5945

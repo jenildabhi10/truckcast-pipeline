@@ -1,0 +1,4 @@
+event_id,date,location_id,event_type,event_name,expected_attendance
+E2026030101,2026-03-01,L09,sports_game,Arena basketball/hockey game,19637
+E2026030102,2026-03-01,L14,farmers_market,Sunday farmers market,3596
+E2026030103,2026-03-01,L07,farmers_market,Sunday farmers market,5879

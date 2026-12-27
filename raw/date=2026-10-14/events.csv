@@ -1,0 +1,3 @@
+event_id,date,location_id,event_type,event_name,expected_attendance
+E2026101401,2026-10-14,L09,concert,Arena concert,11402
+E2026101402,2026-10-14,L03,farmers_market,Wednesday farmers market,4153

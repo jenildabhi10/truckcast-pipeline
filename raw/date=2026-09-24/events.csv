@@ -1,0 +1,3 @@
+event_id,date,location_id,event_type,event_name,expected_attendance
+E2026092401,2026-09-24,L10,sports_game,Baseball home game,43233
+E2026092402,2026-09-24,L08,concert,Amphitheater concert,16248

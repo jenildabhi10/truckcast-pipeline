@@ -1,0 +1,3 @@
+event_id,date,location_id,event_type,event_name,expected_attendance
+E2026121201,2026-12-12,L09,concert,Arena concert,16174
+E2026121202,2026-12-12,L13,festival,Park festival,16075
