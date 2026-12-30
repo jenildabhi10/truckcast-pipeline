@@ -11,7 +11,8 @@ name: Daily pipeline
 on:
   schedule:
     # 03:30 UTC = 7:30 PM Pacific in winter (PST), 8:30 PM in summer (PDT).
-    # GitHub can start scheduled runs late, so this leaves hours before midnight.
+    # GitHub can start scheduled runs hours late, even after midnight, so the
+    # run works out its day from the evening it was meant for (see RUN_DAY below).
     - cron: "30 3 * * *"
   workflow_dispatch: # the "Run workflow" button for manual runs
 
@@ -33,10 +34,10 @@ jobs:
 
     steps:
       - name: Check out the code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -53,8 +54,16 @@ jobs:
 
       - name: Add and load new days (bronze -> silver -> gold)
         run: |
-          TODAY=$(date +%F)
+          # The day this run is for. A scheduled run belongs to the evening it was
+          # set for, so step back 12 hours: a run GitHub starts late, after
+          # midnight, still counts as the evening before. A manual run uses today.
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            TODAY=$(date -d "12 hours ago" +%F)
+          else
+            TODAY=$(date +%F)
+          fi
           echo "RUN_DAY=$TODAY" >> "$GITHUB_ENV"
+          echo "Run day: $TODAY (event: $GITHUB_EVENT_NAME, started $(date '+%F %H:%M %Z'))"
 
           # Last day already loaded, from the loader's own run log
           LAST=$(python - <<'PY'
