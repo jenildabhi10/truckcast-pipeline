@@ -21,7 +21,7 @@ What one run does:
   4. Works out which trucks go out using only what is known the evening before:
      launched, not their weekly day off, fleet not closed for the holiday.
   5. Gets the plan date's weather, events and traffic from the forecast feed
-     (see README, "Forecast and plan") and plans spots greedily:
+     (see README, "Limitations") and plans spots greedily:
      profit = min(predicted orders, capacity) x average ticket - permit fee,
      re-predicting every truck at a spot when another truck joins it.
   6. Replaces the plan date's rows in gold.recommendations and logs the run,
